@@ -1,0 +1,47 @@
+Device: cuda
+
+1. Invariants
+  [PASS] recording leaves the logits unchanged (error 1.3e-05, limit 1e-03)
+  [PASS] attention rows sum to 1 (error 3.6e-07, limit 1e-04)
+  [PASS] rollout rows sum to 1 (error 2.4e-07, limit 1e-04)
+  [PASS] last-block gradient is zero outside the CLS row (error 0.0e+00, limit 0e+00)
+  [PASS] crop box reproduces the model input (error 1.1e-06, limit 1e-03)
+
+2. Deletion curve: mean over 8 images (AUC: lower = better)
+  image       class                    relevance   rollout    random
+  balloon     balloon                      0.571     0.553     0.901
+  car         sports car                   0.691     0.808     0.851
+  cat_dog     golden retriever             0.562     0.834     0.921
+  elephant    African elephant             1.025     1.001     1.061
+  golden      golden retriever             0.606     0.833     0.905
+  lighthouse  sandbar                      0.610     0.839     0.700
+  macaw       macaw                        0.490     0.701     0.913
+  zebra       zebra                        0.958     0.980     0.997
+  MEAN                                     0.689     0.819     0.906
+
+3. Class discrimination (logit drop: higher = the hidden patches mattered more)
+
+  top 20% hidden, map for                    drop in tabby    drop in golden retriever
+  tabby                                               4.13                       -0.94
+  golden retriever                                    1.25                        0.42
+  rank correlation between the two classes' maps: relevance 0.46, rollout 1.00
+
+  top 20% hidden, map for                drop in tiger cat    drop in golden retriever
+  tiger cat                                           5.41                       -1.92
+  golden retriever                                    1.78                       -0.45
+  rank correlation between the two classes' maps: relevance 0.76, rollout 1.00
+
+  top 20% hidden, map for              drop in Siamese cat           drop in Chihuahua
+  Siamese cat                                         6.11                       -1.07
+  Chihuahua                                          -0.99                        4.15
+  rank correlation between the two classes' maps: relevance 0.58, rollout 1.00
+
+  A class's own map lowers its logit more than the other class's map does: 6/6
+  A map lowers its own class's logit more than the other class's logit: 4/6
+
+4. Randomized weights: rank correlation with the original map, mean of 3 image(s)
+  last 1 block(s) shuffled: relevance 0.82, rollout 1.00
+  last 3 block(s) shuffled: relevance 0.46, rollout 0.98
+  last 6 block(s) shuffled: relevance 0.32, rollout 0.92
+
+Figures saved in: results
