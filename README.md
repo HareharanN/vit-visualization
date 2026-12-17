@@ -104,7 +104,7 @@ Grad-CAM for CNNs weights the spatial feature maps of a late convolution layer. 
 
 ## Validation
 
-The tables below come from `python validation.py`. The full output is in [results/validation.txt](results/validation.txt).
+The tables below come from `python validation.py`. The full output is in [results/validation.txt](results/validation.txt). Scores may differ slightly across PyTorch versions: the tables use 2.7.1, and with 2.11.0 the mean relevance AUC was 0.690 instead of 0.689.
 
 ### 1. Is the recording correct?
 
@@ -162,8 +162,6 @@ An explanation should change when the model's weights are destroyed (Adebayo et 
 - Chefer, Gur & Wolf, *Generic Attention-model Explainability for Interpreting Bi-Modal and Encoder-Decoder Transformers*, ICCV 2021
 - Adebayo et al., *Sanity Checks for Saliency Maps*, NeurIPS 2018
 - Darcet et al., *Vision Transformers Need Registers*, ICLR 2024
-
-**AI tools:** built with Claude Code, which was used for planning, code, testing and drafting this README.
 
 **Images**, all from Wikimedia Commons, downsized:
 
